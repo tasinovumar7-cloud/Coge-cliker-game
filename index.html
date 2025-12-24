@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кликер-программист | Acode Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-code"></i> КЛИКЕР-ПРОГРАММИСТ</h1>
+            <p class="subtitle">Набери 1000 строк кода и стань Senior Developer!</p>
+        </header>
+
+        <div class="game-area">
+            <!-- Статистика -->
+            <div class="stats">
+                <div class="stat-box">
+                    <h3><i class="fas fa-keyboard"></i> Строк кода</h3>
+                    <div id="codeCount" class="big-number">0</div>
+                    <div class="progress-bar">
+                        <div id="progress" class="progress-fill"></div>
+                    </div>
+                    <p>Цель: <span id="target">1000</span> строк</p>
+                </div>
+                
+                <div class="stat-box">
+                    <h3><i class="fas fa-coins"></i> Баланс</h3>
+                    <div id="money" class="big-number">0 $</div>
+                    <p>Заработано: <span id="totalEarned">0</span> $</p>
+                </div>
+                
+                <div class="stat-box">
+                    <h3><i class="fas fa-bolt"></i> Код/секунду</h3>
+                    <div id="cps" class="big-number">0</div>
+                    <p>Автоматическая генерация</p>
+                </div>
+            </div>
+
+            <!-- Основная кнопка -->
+            <div class="click-area">
+                <button id="codeButton" class="main-button">
+                    <i class="fas fa-laptop-code"></i>
+                    <br>
+                    НАПИСАТЬ КОД
+                    <br>
+                    <small>+<span id="clickPower">1</span> строка</small>
+                </button>
+                <p class="hint">Жми быстро! Каждый клик = строка кода</p>
+            </div>
+
+            <!-- Улучшения -->
+            <div class="upgrades">
+                <h2><i class="fas fa-level-up-alt"></i> УЛУЧШЕНИЯ</h2>
+                
+                <div class="upgrade" id="upgrade1">
+                    <div class="upgrade-info">
+                        <h3><i class="fas fa-robot"></i> Автокомплит</h3>
+                        <p>+1 код/сек. Автоматически пишет код за вас</p>
+                    </div>
+                    <button class="buy-btn" data-cost="10" data-power="1" data-id="1">
+                        Купить: <span class="cost">10</span> $
+                    </button>
+                    <div class="owned">Куплено: <span class="count">0</span></div>
+                </div>
+
+                <div class="upgrade" id="upgrade2">
+                    <div class="upgrade-info">
+                        <h3><i class="fas fa-microchip"></i> Мощный ПК</h3>
+                        <p>+3 кода/сек. Увеличивает скорость работы</p>
+                    </div>
+                    <button class="buy-btn" data-cost="50" data-power="3" data-id="2">
+                        Купить: <span class="cost">50</span> $
+                    </button>
+                    <div class="owned">Куплено: <span class="count">0</span></div>
+                </div>
+
+                <div class="upgrade" id="upgrade3">
+                    <div class="upgrade-info">
+                        <h3><i class="fas fa-server"></i> Cloud Server</h3>
+                        <p>+10 кодов/сек. Запускает код в облаке</p>
+                    </div>
+                    <button class="buy-btn" data-cost="200" data-power="10" data-id="3">
+                        Купить: <span class="cost">200</span> $
+                    </button>
+                    <div class="owned">Куплено: <span class="count">0</span></div>
+                </div>
+
+                <div class="upgrade" id="upgrade4">
+                    <div class="upgrade-info">
+                        <h3><i class="fas fa-brain"></i> ИИ-помощник</h3>
+                        <p>+25 кодов/сек. Искусственный интеллект пишет код</p>
+                    </div>
+                    <button class="buy-btn" data-cost="1000" data-power="25" data-id="4">
+                        Купить: <span class="cost">1000</span> $
+                    </button>
+                    <div class="owned">Куплено: <span class="count">0</span></div>
+                </div>
+            </div>
+
+            <!-- Бустеры -->
+            <div class="boosters">
+                <h2><i class="fas fa-rocket"></i> БУСТЕРЫ (одноразовые)</h2>
+                <div class="booster-grid">
+                    <button class="booster-btn" id="booster2x" data-cost="50" data-multiplier="2">
+                        <i class="fas fa-bolt"></i><br>
+                        2x на 30 сек<br>
+                        <small>50 $</small>
+                    </button>
+                    
+                    <button class="booster-btn" id="booster5x" data-cost="200" data-multiplier="5">
+                        <i class="fas fa-fire"></i><br>
+                        5x на 15 сек<br>
+                        <small>200 $</small>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Достижения -->
+            <div class="achievements">
+                <h2><i class="fas fa-trophy"></i> ДОСТИЖЕНИЯ</h2>
+                <div id="achievementsList"></div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Игра создана специально для Acode Editor | Обновляется автоматически каждую секунду</p>
+            <button id="saveBtn"><i class="fas fa-save"></i> Сохранить игру</button>
+            <button id="resetBtn"><i class="fas fa-redo"></i> Начать заново</button>
+        </footer>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
